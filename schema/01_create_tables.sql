@@ -191,47 +191,6 @@ CREATE TABLE credit_notes (
         ))
 );
 
--- =====================================================
--- 5. CREDIT NOTES
--- =====================================================
-
-CREATE TABLE credit_notes (
-    credit_note_id INTEGER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
-    credit_note_number VARCHAR(30) NOT NULL UNIQUE,
-    original_invoice_id INTEGER NOT NULL,
-    credit_note_date DATE NOT NULL,
-    credit_type VARCHAR(30) NOT NULL,
-    credit_amount NUMERIC(15,2) NOT NULL,
-    reason TEXT NOT NULL,
-    status VARCHAR(20) NOT NULL DEFAULT 'DRAFT',
-    created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    updated_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
-
-    CONSTRAINT fk_credit_note_invoice
-        FOREIGN KEY (original_invoice_id)
-        REFERENCES invoices(invoice_id),
-
-    CONSTRAINT chk_credit_amount
-        CHECK (credit_amount > 0),
-
-    CONSTRAINT chk_credit_type
-        CHECK (credit_type IN (
-            'RETURN_TO_STOCK',
-            'PRICE_ADJUSTMENT',
-            'QUALITY_CLAIM',
-            'QUANTITY_ADJUSTMENT',
-            'OTHER'
-        )),
-
-    CONSTRAINT chk_credit_note_status
-        CHECK (status IN (
-            'DRAFT',
-            'APPROVED',
-            'CANCELLED'
-        ))
-
-        
-);
 
 -- =====================================================
 -- 6. PAYMENTS
